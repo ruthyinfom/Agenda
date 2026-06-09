@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -5,16 +6,16 @@ export class Contato {
   private nome: string
   private telefone: string
   private email: string
-  private aniversario: Date 
-  private tiposContatos: TipoContato[]
+  private aniversario: string 
+  private tipoContato: TipoContato
 
   constructor(nome: string, telefone: string, email: string, 
-              aniversario: Date, tiposContatos: TipoContato[]) {
+              aniversario: string, tipoContato: TipoContato) {
                 this.nome = nome; 
                 this.telefone = telefone; 
                 this.email = email; 
                 this.aniversario = aniversario; 
-                this.tiposContatos = tiposContatos
+                this.tipoContato = tipoContato
   }
   get nomeM(): string {
     return this.nome;
@@ -43,20 +44,20 @@ export class Contato {
     }
     this.email = novoEmail;
   }
-  get aniversarioA(): Date {
+  get aniversarioA(): string {
     return this.aniversario;
   }
-  set aniversarioA(novoAniversario: Date) {
+  set aniversarioA(novoAniversario: string) {
     this.aniversario = novoAniversario;
   }
-  get tiposContatosC(): TipoContato[] {
-    return this.tiposContatos;
+  get tipoContatoC(): TipoContato {
+    return this.tipoContato;
   }
-  set tiposContatosC(novoContato: TipoContato[]) {
-    if (novoContato.length === 0) {
+  set tipoContatoC(novoContato: TipoContato) {
+    if (novoContato === undefined || novoContato === null) {
       throw new Error("O contato não pode ser vazio.");
     }
-    this.tiposContatos = novoContato;
+    this.tipoContato = novoContato;
   }
 }
 export enum TipoContato {
@@ -68,7 +69,7 @@ export enum TipoContato {
 
 @Component({
   selector: 'app-adiciona-contato',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, DatePipe],
   templateUrl: './adiciona-contato.html',
   styleUrl: './adiciona-contato.scss',
 })
@@ -76,15 +77,16 @@ export enum TipoContato {
 export class AdicionaContato {
   #formBuilder = inject(FormBuilder);
   protected formContato: FormGroup; 
+  protected TipoContato = TipoContato;
 
    constructor() {
       this.formContato = this.#formBuilder.group({
       nome: ["", [Validators.required, Validators.minLength(3), 
                       Validators.maxLength(150)]],
-      telefone: ["", [Validators.required, Validators.maxLength(13)]],
+      telefone: ["", [Validators.required, Validators.maxLength(20)]],
       email: ["", [Validators.required, Validators.email]],
       aniversario: ["", [Validators.required]],
-      tiposContatos: ["", [Validators.required]]
+      tipoContato: ["", [Validators.required]]
     })
    }
 
@@ -99,8 +101,8 @@ cadastrarContato() {
     dados.nome,
     dados.telefone,
     dados.email,
-    new Date(dados.aniversario),
-    dados.tiposContatos
+    dados.aniversario,
+    dados.tipoContato
   );
   this.contatos.push(novoContato);
   this.formContato.reset();
