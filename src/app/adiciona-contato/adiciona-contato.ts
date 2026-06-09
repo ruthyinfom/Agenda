@@ -1,18 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-@Component({
-  selector: 'app-adiciona-contato',
-  imports: [ReactiveFormsModule],
-  templateUrl: './adiciona-contato.html',
-  styleUrl: './adiciona-contato.scss',
-})
-export enum TipoContato {
-  Pessoal = 'Pessoal',
-  Trabalho = 'Trabalho',
-  Familia = 'Família',
-  Outro = 'Outro'
-}
 export class Contato {
   private nome: string
   private telefone: string
@@ -71,6 +59,19 @@ export class Contato {
     this.tiposContatos = novoContato;
   }
 }
+export enum TipoContato {
+  Pessoal = 'Pessoal',
+  Trabalho = 'Trabalho',
+  Familia = 'Família',
+  Outro = 'Outro'
+}
+
+@Component({
+  selector: 'app-adiciona-contato',
+  imports: [ReactiveFormsModule],
+  templateUrl: './adiciona-contato.html',
+  styleUrl: './adiciona-contato.scss',
+})
 
 export class AdicionaContato {
   #formBuilder = inject(FormBuilder);
